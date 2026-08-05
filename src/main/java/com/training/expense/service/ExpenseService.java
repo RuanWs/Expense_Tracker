@@ -1,4 +1,48 @@
 package com.training.expense.service;
 
+import com.training.expense.exception.IdNotFoundException;
+import com.training.expense.model.Expense;
+import com.training.expense.repository.ExpenseRepository;
+import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
 public class ExpenseService {
+    private final ExpenseRepository expenseRepository;
+
+    public ExpenseService(ExpenseRepository expenseRepository) {
+        this.expenseRepository = expenseRepository;
+    }
+
+
+    public List<Expense> findAll(){
+        return expenseRepository.findAll();
+    }
+
+    public void createExpense(Expense expense){
+        expenseRepository.save(expense);
+    }
+
+    public Expense findByID(Long id){
+        return expenseRepository.findById(id).orElseThrow(()->new IdNotFoundException("Id not found"));
+    }
+
+    public void deleteById(Long id){
+        Expense existingExpense = expenseRepository.findById(id).orElseThrow(()->new IdNotFoundException("Id Not Found"));
+        expenseRepository.deleteById(id);
+    }
+
+    @Transactional
+    public Expense updateExpense(Long id,Expense updatedExpense){
+        Expense existingExpense = expenseRepository.findById(id).orElseThrow(()->new IdNotFoundException("Id Not found"));
+
+        existingExpense.setAmount(updatedExpense.getAmount());
+        existingExpense.setCategory(updatedExpense.getCategory());
+        existingExpense.setName(updatedExpense.getName());
+
+         return expenseRepository.save(existingExpense);
+
+    }
 }

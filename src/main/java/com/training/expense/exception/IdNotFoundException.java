@@ -1,7 +1,7 @@
 package com.training.expense.exception;
 
-public class IdNotFound extends RuntimeException {
-    public IdNotFound(String message) {
+public class IdNotFoundException extends RuntimeException {
+    public IdNotFoundException(String message) {
         super(message);
     }
 }
