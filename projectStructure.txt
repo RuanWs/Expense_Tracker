@@ -1,0 +1,14 @@
+src
+ └── main
+      ├── java
+      │     ├── controller
+      │     │      ├── ExpenseController      (REST)
+      │     │      └── ExpenseViewController  (Thymeleaf)
+      │     └── ...
+      └── resources
+             ├── templates
+             │      ├── index.html
+             │      ├── create.html
+             │      └── edit.html
+             └── static
+                    └── css

@@ -22,9 +22,9 @@ public class ExpenseService {
         return expenseRepository.findAll();
     }
 
-    public void createExpense(Expense expense){
+    public Expense createExpense(Expense expense){
         expense.setLocalDate(LocalDate.now());
-        expenseRepository.save(expense);
+        return expenseRepository.save(expense);
     }
 
     public Expense findByID(Long id){
