@@ -5,6 +5,7 @@ import com.training.expense.model.Expense;
 import com.training.expense.repository.ExpenseRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import java.time.LocalDate;
 
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class ExpenseService {
     }
 
     public void createExpense(Expense expense){
+        expense.setLocalDate(LocalDate.now());
         expenseRepository.save(expense);
     }
 
@@ -31,7 +33,7 @@ public class ExpenseService {
 
     public void deleteById(Long id){
         Expense existingExpense = expenseRepository.findById(id).orElseThrow(()->new IdNotFoundException("Id Not Found"));
-        expenseRepository.deleteById(id);
+        expenseRepository.delete(existingExpense);
     }
 
     @Transactional
