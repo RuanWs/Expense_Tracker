@@ -1,5 +1,6 @@
 package com.training.expense.model;
 
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,6 +14,7 @@ import java.time.LocalDate;
 @Entity
 @Getter
 @Setter
+@JsonPropertyOrder({"id","name","category","amount","localDate"})
 
 
 public class Expense {

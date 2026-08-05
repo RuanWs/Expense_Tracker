@@ -40,9 +40,11 @@ public class ExpenseService {
     public Expense updateExpense(Long id,Expense updatedExpense){
         Expense existingExpense = expenseRepository.findById(id).orElseThrow(()->new IdNotFoundException("Id Not found"));
 
-        existingExpense.setAmount(updatedExpense.getAmount());
-        existingExpense.setCategory(updatedExpense.getCategory());
         existingExpense.setName(updatedExpense.getName());
+        existingExpense.setCategory(updatedExpense.getCategory());
+        existingExpense.setAmount(updatedExpense.getAmount());
+
+
 
          return expenseRepository.save(existingExpense);
 
