@@ -5,7 +5,6 @@ Technologies
 - Spring Boot
 - Spring Data JPA
 - MySQL
-- Thymeleaf
 - Docker
 
 Features
@@ -14,7 +13,8 @@ Features
 - Delete expenses
 - List expenses
 - Validation
-- Exception handling
+
+
 
 How to run
 

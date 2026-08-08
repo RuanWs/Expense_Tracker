@@ -1,7 +1,10 @@
 package com.training.expense.controller;
 
+import com.training.expense.dto.ExpenseRequestDto;
+import com.training.expense.dto.ExpenseResponseDto;
 import com.training.expense.model.Expense;
 import com.training.expense.service.ExpenseService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,18 +22,18 @@ public class ExpenseController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Expense>> findAll()
+    public ResponseEntity<List<ExpenseResponseDto>> findAll()
     {
         return ResponseEntity.ok(expenseService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Expense> findById(@PathVariable Long id){
+    public ResponseEntity<ExpenseResponseDto> findById(@PathVariable Long id){
         return ResponseEntity.ok(expenseService.findByID(id));
     }
 
     @PostMapping
-    public ResponseEntity<Expense> createExpense(@RequestBody Expense expense){
+    public ResponseEntity<ExpenseResponseDto> createExpense(@Valid @RequestBody ExpenseRequestDto expense){
         return  ResponseEntity.status(HttpStatus.CREATED).body(expenseService.createExpense(expense));
     }
 
@@ -41,8 +44,8 @@ public class ExpenseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Expense> updateExpense(@PathVariable Long id, @RequestBody Expense updatedExpense){
-        Expense savedExpense = expenseService.updateExpense(id,updatedExpense);
+    public ResponseEntity<ExpenseResponseDto> updateExpense(@PathVariable Long id, @Valid @RequestBody ExpenseRequestDto updatedExpense){
+        ExpenseResponseDto savedExpense = expenseService.updateExpense(id,updatedExpense);
 
         return ResponseEntity.ok(savedExpense);
     }
