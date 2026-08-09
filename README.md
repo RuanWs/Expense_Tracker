@@ -1,58 +1,80 @@
-Expense Tracker API
+# Expense Tracker API
 
-Technologies
-- Java 21
-- Spring Boot
-- Spring Data JPA
-- MySQL
-- Docker
+A RESTful API for managing personal expenses, built with Java and Spring Boot and containerized with Docker.
 
-Features
-- Create expenses
-- Update expenses
-- Delete expenses
-- List expenses
-- Validation
+## Technologies
 
+* Java 21
+* Spring Boot
+* Spring Data JPA
+* MySQL
+* Docker
+* Docker Compose
+
+## Features
+
+* Create expenses
+* List expenses
+* Update expenses
+* Delete expenses
+* Request validation
+* Interactive API documentation with Swagger UI
 
 ## Prerequisites
 
-Make sure you have the following installed on your machine:
+Make sure you have:
 
-* **Docker**
-* **Git**
+* Git
+* Docker
 
-> **Note:** If you have a local MySQL service running natively on your host machine, stop it before launching Docker to avoid port conflicts on `3306`:
-> ```bash
->  systemctl stop mysql
-> 
-> ```
->
-> 
-## How to run:
-### 1. Clone the Repository
+No local MySQL installation is required. MySQL runs in Docker through Docker Compose.
+
+## Running the Application
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/RuanWs/Expense_Tracker
-cd expense
-
-
+git clone https://github.com/RuanWs/Expense_Tracker.git
+cd Expense_Tracker
 ```
 
-### 2. Start the Application
+### 2. Start the application
 
 ```bash
- docker compose up
- 
- ```
+docker compose up
+```
 
+Docker Compose will start the application and MySQL containers.
 
+### 3. Access the API
 
-**Access Interactive API Docs (Swagger UI):**
-   Open your browser and navigate to:
-   `http://localhost:8080/swagger-ui.html`
+The API will be available at:
 
-or use Postman endpoint:
+```text
+http://localhost:8080/expenses
+```
 
-`http://localhost:8080/expenses`
+### 4. Access Swagger UI
 
+Interactive API documentation is available at:
+
+```text
+http://localhost:8080/swagger-ui/index.html
+```
+
+## API Endpoints
+
+| Method | Endpoint         | Description       |
+| ------ | ---------------- | ----------------- |
+| GET    | `/expenses`      | List expenses     |
+| POST   | `/expenses`      | Create an expense |
+| PUT    | `/expenses/{id}` | Update an expense |
+| DELETE | `/expenses/{id}` | Delete an expense |
+
+## Stopping the Application
+
+Press `Ctrl+C` or run:
+
+```bash
+docker compose down
+```
