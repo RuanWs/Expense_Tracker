@@ -19,7 +19,7 @@ Features
 
 Make sure you have the following installed on your machine:
 
-* **Docker & Docker Compose**
+* **Docker**
 * **Git**
 
 > **Note:** If you have a local MySQL service running natively on your host machine, stop it before launching Docker to avoid port conflicts on `3306`:
