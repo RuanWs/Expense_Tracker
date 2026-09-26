@@ -71,6 +71,38 @@ http://localhost:8080/swagger-ui/index.html
 | PUT    | `/expenses/{id}` | Update an expense |
 | DELETE | `/expenses/{id}` | Delete an expense |
 
+
+## Exemplo de API
+
+### GET — Listar despesas
+
+**Resposta:**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "teste",
+    "category": "categoriaTeste",
+    "amount": 50.00,
+    "localDate": "2026-09-26"
+  }
+]
+```
+
+### POST — Criar uma despesa
+
+**Requisição:**
+
+```json
+{
+  "name": "teste",
+  "category": "categoriaTeste",
+  "amount": 50.00
+}
+```
+
+
 ## Stopping the Application
 
 Press `Ctrl+C` or run:
